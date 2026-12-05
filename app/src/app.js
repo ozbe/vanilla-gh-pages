@@ -88,6 +88,14 @@ function sidebarIsOver() {
 // Signing in and out ---------------------------------------------------------------------------
 
 async function main() {
+    // Inside another page's frame, that page could lay itself over Vanilla and steer a signed-in
+    // person's clicks; GitHub Pages can't send the header that forbids framing, so it doesn't start.
+    if (window.top !== window.self) {
+        $('loading').replaceChildren(el('span', {},
+            'Vanilla doesn’t open inside another page.', el('br'),
+            el('a', { href: location.href, target: '_blank', rel: 'noopener noreferrer', text: 'Open Vanilla in its own tab' })));
+        return;
+    }
     // Keeps the page's files, so it opens offline too (sw.js).
     navigator.serviceWorker?.register('sw.js').catch(() => {});
     if (location.hash === '#demo') {

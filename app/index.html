@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<!-- Scripts from this site and Apple's CloudKit JS only; iCloud's API and its files; an article's pictures from
+     wherever they're kept. Nothing written into the page runs. (WEB_PLAN.md, step 8) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.apple-cloudkit.com; connect-src 'self' https://api.apple-cloudkit.com https://cvws.icloud-content.com; img-src 'self' https: data: blob:; style-src 'self'; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Vanilla</title>
+<link rel="stylesheet" href="app.css">
+<script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script>
+<script src="src/started.js"></script>
+</head>
+<body data-state="loading" data-pane="list" data-sidebar="shown">
+
+<main id="welcome" class="welcome" hidden>
+  <h1>Vanilla</h1>
+  <p class="lede">Your Vanilla library in a browser: the articles you've saved on iPhone, iPad and Mac, read from your own iCloud.</p>
+  <div id="apple-sign-in-button" class="sign-in"></div>
+  <p class="fine">Nothing is stored anywhere but your iCloud and this browser, which keeps a copy so the library opens quickly next time. Signing out deletes that copy.</p>
+  <p class="fine">If you use Advanced Data Protection, turn on <strong>Access iCloud Data on the Web</strong> in Settings › your name › iCloud on your iPhone, or the library can't be read here.</p>
+  <p id="welcome-error" class="error" role="alert" hidden></p>
+</main>
+
+<main id="app" class="app" hidden>
+  <nav id="filters" class="pane filters" aria-label="Filters">
+    <header class="pane-header">
+      <h1>Vanilla</h1>
+      <button id="hide-sidebar" class="sidebar-toggle" type="button" aria-label="Hide Sidebar" title="Hide Sidebar"><svg viewBox="0 0 22 18" aria-hidden="true"><rect x="1" y="1" width="20" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="1.8" x2="8" y2="16.2" stroke="currentColor" stroke-width="1.6"/><line x1="3.6" y1="5.5" x2="5.6" y2="5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="3.6" y1="8.5" x2="5.6" y2="8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="pane-scroll">
+      <ul id="filter-list" class="filter-list"></ul>
+    </div>
+    <footer class="filters-footer">
+      <p id="environment" class="environment" hidden></p>
+      <p id="sync-status" class="sync-status" aria-live="polite"></p>
+      <!-- CloudKit JS uses this as its sign-out button, rather than drawing its own black one. -->
+      <div id="apple-sign-out-button" class="sign-out"><button type="button" class="apple-auth-button">Sign Out</button></div>
+    </footer>
+  </nav>
+
+  <section id="list-pane" class="pane list-pane" aria-labelledby="list-title">
+    <header class="pane-header">
+      <button id="show-sidebar" class="sidebar-toggle" type="button" aria-label="Show Sidebar" title="Show Sidebar"><svg viewBox="0 0 22 18" aria-hidden="true"><rect x="1" y="1" width="20" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="1.8" x2="8" y2="16.2" stroke="currentColor" stroke-width="1.6"/><line x1="3.6" y1="5.5" x2="5.6" y2="5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="3.6" y1="8.5" x2="5.6" y2="8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+      <button id="show-filters" class="back" type="button" aria-label="Filters">‹ Filters</button>
+      <h2 id="list-title">All</h2>
+      <span id="list-count" class="count"></span>
+      <button id="save-link" class="save-link" type="button" aria-label="Save Link" title="Save Link">+</button>
+    </header>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search" aria-label="Search titles, sites, bylines and excerpts" autocomplete="off" spellcheck="false">
+    </div>
+    <p id="list-note" class="list-note" hidden></p>
+    <div id="progress" class="progress" hidden>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <p id="progress-text"></p>
+    </div>
+    <div id="list" class="list" role="listbox" tabindex="0" aria-labelledby="list-title">
+      <div id="list-space" class="list-space"></div>
+    </div>
+    <p id="list-empty" class="empty" hidden></p>
+  </section>
+
+  <section id="reader" class="pane reader" aria-label="Reader">
+    <header class="pane-header">
+      <button id="back-to-list" class="back" type="button">‹ <span id="back-label">All</span></button>
+      <button id="reader-options" class="reader-options" type="button" aria-label="Reader Options" title="Reader Options" aria-haspopup="dialog" hidden><span aria-hidden="true">A<small>A</small></span></button>
+    </header>
+    <div id="reader-body" class="pane-scroll reader-body" tabindex="0" aria-label="Article">
+      <p class="empty">No Extract Selected</p>
+    </div>
+  </section>
+</main>
+
+<p id="loading" class="loading">Loading…</p>
+
+<!-- The Safari reader's renderer, shared rather than written twice; `npm run web:shared` copies them here. -->
+<script src="shared/Marked.js"></script>
+<script src="shared/Reader.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

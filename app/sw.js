@@ -3,7 +3,7 @@
 // so a new version is used as soon as it's there; the copy only when the network isn't. iCloud's
 // data never passes through here: it's kept by the page itself, per Apple Account.
 
-const CACHE = 'vanilla-page-9315bf58c7ef';
+const CACHE = 'vanilla-page-968fbadd42fd';
 const CLOUDKIT_JS = 'https://cdn.apple-cloudkit.com/ck/2/cloudkit.js';
 
 /// The page's files, relative to where it's served from (`/app/` on the site).

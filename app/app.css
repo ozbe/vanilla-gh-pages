@@ -115,6 +115,8 @@ body:not([data-state="loading"]) .loading { display: none; }
 .sign-out { min-height: 1.4em; font-size: .9rem; }
 .sign-out .apple-auth-button { color: var(--tint); padding: 0; }
 .sign-out .apple-auth-button:hover { text-decoration: underline; }
+.credits { font-size: .8rem; margin: 6px 0 0; }
+.credits a { color: var(--secondary); }
 
 .list-pane { border-right: 1px solid var(--separator); }
 .search { padding: 0 16px 8px; }
